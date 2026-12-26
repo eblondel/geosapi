@@ -29,7 +29,7 @@ GSWorkspaceManager <- R6Class("GSWorkspaceManager",
       self$INFO(msg)
       req <- GSUtils$GET(self$getUrl(), private$user,
                          private$keyring_backend$get(service = private$keyring_service, username = private$user),
-                         "/workspaces.xml", self$verbose.debug)
+                         "/workspaces.xml", verbose = self$verbose.debug)
       wsList <- NULL
       if(status_code(req) == 200){
         wsXML <- GSUtils$parseResponseXML(req)
@@ -62,7 +62,7 @@ GSWorkspaceManager <- R6Class("GSWorkspaceManager",
       self$INFO(msg)
       req <- GSUtils$GET(self$getUrl(), private$user,
                          private$keyring_backend$get(service = private$keyring_service, username = private$user),
-                      sprintf("/workspaces/%s.xml", ws), self$verbose.debug)
+                      sprintf("/workspaces/%s.xml", ws), verbose = self$verbose.debug)
       workspace <- NULL
       if(status_code(req) == 200){
         wsXML <- GSUtils$parseResponseXML(req)
@@ -214,7 +214,7 @@ GSWorkspaceManager <- R6Class("GSWorkspaceManager",
       self$INFO(msg)
       req <- GSUtils$GET(self$getUrl(), private$user,
                          private$keyring_backend$get(service = private$keyring_service, username = private$user),
-                         sprintf("/workspaces/%s/settings.xml", ws), self$verbose.debug)
+                         sprintf("/workspaces/%s/settings.xml", ws), verbose = self$verbose.debug)
       workspaceSettings <- NULL
       if(status_code(req) == 200){
         wsSettingXML <- GSUtils$parseResponseXML(req)

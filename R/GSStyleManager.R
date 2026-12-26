@@ -30,7 +30,7 @@ GSStyleManager <- R6Class("GSStyleManager",
       if(!is.null(ws)) req_url <- sprintf("/workspaces/%s/styles.xml", ws)
       req <- GSUtils$GET(self$getUrl(), private$user,
                          private$keyring_backend$get(service = private$keyring_service, username = private$user),
-                         req_url, self$verbose.debug)
+                         req_url, verbose = self$verbose.debug)
       styleList <- NULL
       if(status_code(req) == 200){
         styleXML <- GSUtils$parseResponseXML(req)
@@ -70,7 +70,7 @@ GSStyleManager <- R6Class("GSStyleManager",
       reqUrl <- paste0(reqUrl, sprintf("/styles/%s.xml", style))
       req <- GSUtils$GET(self$getUrl(), private$user,
                          private$keyring_backend$get(service = private$keyring_service, username = private$user),
-                         reqUrl, self$verbose.debug)
+                         reqUrl, verbose = self$verbose.debug)
       style <- NULL
       if(status_code(req) == 200){
         styleXML <- GSUtils$parseResponseXML(req)
@@ -298,7 +298,7 @@ GSStyleManager <- R6Class("GSStyleManager",
       reqUrl <- paste0(reqUrl, sprintf("/styles/%s.sld", style))
       req <- GSUtils$GET(self$getUrl(), private$user,
                          private$keyring_backend$get(service = private$keyring_service, username = private$user),
-                         reqUrl, self$verbose.debug)
+                         reqUrl, verbose = self$verbose.debug)
       style <- NULL
       if(status_code(req) == 200){
         style <- GSUtils$parseResponseXML(req)

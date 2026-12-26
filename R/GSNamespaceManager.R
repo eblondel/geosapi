@@ -28,7 +28,7 @@ GSNamespaceManager <- R6Class("GSNamespaceManager",
       self$INFO(msg)
       req <- GSUtils$GET(self$getUrl(), private$user,
                          private$keyring_backend$get(service = private$keyring_service, username = private$user),
-                         "/namespaces.xml", self$verbose.debug)
+                         "/namespaces.xml", verbose = self$verbose.debug)
       nsList <- NULL
       if(status_code(req) == 200){
         nsXML <- GSUtils$parseResponseXML(req)
@@ -61,7 +61,7 @@ GSNamespaceManager <- R6Class("GSNamespaceManager",
       self$INFO(msg)
       req <- GSUtils$GET(self$getUrl(), private$user,
                          private$keyring_backend$get(service = private$keyring_service, username = private$user),
-                         sprintf("/namespaces/%s.xml", ns), self$verbose.debug)
+                         sprintf("/namespaces/%s.xml", ns), verbose = self$verbose.debug)
       namespace <- NULL
       if(status_code(req) == 200){
         nsXML <- GSUtils$parseResponseXML(req)
