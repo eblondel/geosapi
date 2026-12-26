@@ -59,11 +59,19 @@ GSUtils$getUserToken <- function(user, pwd){
 
 GSUtils$GET <- function(url, user, pwd, path = "", contentType = "text/xml", verbose = FALSE, filename = NULL){
   req <- NULL
+  if(!is.character(contentType) || length(contentType) != 1L || !nzchar(contentType)){
+    contentType <- "text/xml"
+  }
+  accept <- if(contentType %in% c("text/xml", "application/xml")){
+    "text/xml, application/xml, */*"
+  }else{
+    contentType
+  }
   if(verbose){
     if(is.null(filename)){
-      req <- with_verbose(GSUtils$GET(url, user, pwd, path))
+      req <- with_verbose(GSUtils$GET(url, user, pwd, path, contentType = contentType))
     }else{
-      req <- with_verbose(GSUtils$GET(url, user, pwd, path, filename = filename))
+      req <- with_verbose(GSUtils$GET(url, user, pwd, path, contentType = contentType, filename = filename))
     }
   }else{
     if(!grepl("^/", path) && path != "") path = paste0("/", path)
@@ -74,7 +82,7 @@ GSUtils$GET <- function(url, user, pwd, path = "", contentType = "text/xml", ver
         add_headers(
           "User-Agent" = GSUtils$getUserAgent(),
           "Authorization" = paste("Basic", GSUtils$getUserToken(user, pwd)),
-          "Content-Type" = contentType
+          "Accept" = accept
         )
       )
     }else{
@@ -159,7 +167,15 @@ GSUtils$DELETE <- function(url, user, pwd, path, verbose = FALSE){
 }
 
 GSUtils$parseResponseXML <- function(req){
-  return(xml2::read_xml(httr::content(req, "text", encoding = "UTF-8")))
+  text <- httr::content(req, "text", encoding = "UTF-8")
+  if(is.null(text) || length(text) == 0L || is.na(text) || !grepl("^\\s*<", sub("^\ufeff", "", text))){
+    stop(sprintf(
+      "Expected XML response from GeoServer (got content type '%s'): %s",
+      httr::http_type(req),
+      substr(paste0(text, collapse = ""), 1L, 200L)
+    ))
+  }
+  return(xml2::read_xml(text))
 }
 
 GSUtils$getPayloadXML <- function(obj){
